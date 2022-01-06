@@ -1,0 +1,126 @@
+# Decide-part-sierrezuela-1
+* grupo: 1
+* Curso escolar: 2021/2022
+* Asignatura: Evolución y Gestión de la Configuración.
+
+## Miembros del grupo
+| Miembros | Implicacion |
+| ------------- | ------------- |
+| [Danko, Siamion](https://github.com/siadan)  | Contenido de la celda  |
+| [Figueroa Gómez, Servando](https://github.com/Servandofg12)  | Contenido de la celda  |
+| [Ramos Arrondo, Javier](https://github.com/javramarr1)  | Contenido de la celda  |
+| [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14)  | Contenido de la celda  |
+
+## Enlaces de interés:
+* [repositorio de código](https://github.com/egc-sierrezuela1/decide)
+* [sistema desplegado](https://egc-sierrezuela1.herokuapp.com/)
+
+## Indicadores del proyecto
+| Miembro del equipo | Horas | Commits | LoC | Test | Issues | Incremento |
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| [Danko, Siamion](https://github.com/siadan) | HH  | XX  | YY  | ZZ  | II  | Descripción breve  |
+| [Figueroa Gómez, Servando](https://github.com/Servandofg12)  | HH  | XX  | YY  | ZZ  | II  | Descripción breve  |
+| [Ramos Arrondo, Javier](https://github.com/javramarr1) | HH  | XX  | YY  | ZZ  | II  | Descripción breve  |
+| [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14) | HH  | XX  | YY  | ZZ  | II  | Descripción breve  |
+
+## Integración con otros equipos
+* [Decide-part-sierrezuela-3](https://github.com/egc-sierrezuela-3/decide): 
+
+## Resumen ejecutivo
+
+## Descripción del sistema
+El sistema Decide es una plataforma de voto educativa que se utiliza en esta asignatura y se caracteriza por la cantidad de módulos que intervienen en su funcionamiento. Estos permiten que exista la posibilidad de que diferentes grupos de trabajo puedan compenetrarse y trabajar a la par en partes totalmente separadas para obtener un proyecto software que proporcione como resultado una aplicación funcional y con capacidad de navegación a través de ella para dar uso a esas funcionalidades.
+
+### Resumen de Decide
+Como acabamos de mencionar, decide cuenta con un alto número de módulos al estar desarrollada a partir del framework de Django que se complementan para que cada uno de ellos cumplan una única función en el sistema y sobre los que se pueda trabajar de manera independiente. Los distintos módulos que componen la **arquitectura** del sistema son los siguientes, más adelante explicaremos la relación que poseen entre ellos:
+* El módulo **base** únicamente posee funcionalidades comunes sobre el sistema, que sirven de apoyo para el desarrollo en los distintos módulos.
+* **Authentication**, como bien indica su nombre, sirve para la autenticación mediante usuario y contraseña de los votantes para poder acceder a la pantalla en la que se realiza la votación.
+* En el módulo **census** se almacena la relación entre votaciones y votantes, es decir, se nos indica qué persona puede acceder a cada votación para emitir su voto. Si una persona intenta acceder a una votación pero no se encuentra registrada en el censo, la aplicación no permitirá que vote.
+* El módulo **voting** es aquel en el que se almacenan las votaciones que se realizan. La votación la conforman una descripción, las fechas de inicio y de final, que se asignan automáticamente una vez se abre o se cierra la votación, el auth que consiste en la url de la página y que se toma como referencia para crear una clave pública, y las propias preguntas pertenecientes a la votación. Estas preguntas contienen a su vez las posibles opciones de respuesta junto a un número identificador. Cabe destacar que el módulo de la votación está preparado para que se puedan realizar numerosos incrementos a partir de él, ya que se pueden variar las votaciones en tipo (elección múltiple, varias preguntas), como en la ponderación para los resultados(recuento por peso, aplicación de distintas leyes de conteo).
+* **Booth**, o cabina de votación, es la pantalla en la que entra el usuario para acceder a una votación en curso, y así poder proceder a votar.
+* Esos votos emitidos se almacenan en el módulo **store**, que mediante un proceso de cifrado, los guarda a la espera que se finalice la votación y se pase a hacer un recuento.
+* **Mixnet** se ocupa de generar la clave necesaria para descifrar los votos. En el proceso de recuento, el voto se vuelve anónimo, se separa el identificador del votante de la opción elegida que se traduce nuevamente a texto plano eliminando la codificación, y posteriormente se reorganizan los votos para así garantizar que no se filtra ningún votante.
+* **Postproc** es el módulo que se encarga de adecuar el resultado de los votos al tipo de votación que se ha elegido. Es decir, dependiendo de la ley que se aplique el valor de los votos puede variar. Existen muchas posibilidades, entre ellas la ley de paridad, que permite igualar el valor de votos entre hombres y mujeres o la ley d'Hont, que es la que se utiliza en las elecciones políticas en España, donde se dividen de igual manera los resultados obtenidos entre el número de escaños totales.
+* Por último, el módulo de **visualizer** consiste en un frontend donde se ven reflejados los resultados obtenidos de una forma gráfica, bien sea a través de tablas o diagramas, según se termine personalizando de una manera u otra.
+
+Una vez conocemos todas y cada una de las partes de las que se compone el sistema, la relación entre los distintos módulos se puede obtener de una manera muy intuitiva. Todo gira alrededor de las votaciones, que son el eje fundamental de la aplicación, y el resto de módulos están referidos a ellas. Alguna de las relaciones más importantes son las siguientes:
+* El módulo **authentication** relaciona **booth** con el **censo** de usuarios, para así comprobar que la persona que hace login y trata de acceder a la cabina de voto realmente lo puede hacer ya que se encuentre registrada en el censo.
+* El resultado de la acción de votar que se produce en la **cabina** se almacena en el módulo **store**, que recibe ese voto cifrado que más tarde será descifrado a través del **mixnet**, del que anteriormente explicamos su funcionamiento.
+* Ese descifrado de voto producido en **mixnet**, se traslada como ya hemos mencionado al módulo de **postproc** para aplicarle la fórmula correspondiente y que el resultado se muestre de manera correcta en las gráficas del **visualizer**.
+* La pieza que completa el puzzle y le da sentido a Decide es el módulo de votación, que de una manera u otra está unida a todos los módulos que acabamos de exponer.
+
+Como se puede observar, a pesar de que se trata de una aplicación muy modularizada y cada uno de ellos tiene una función característica que lo hace indispensable, existen múltiples conexiones entre ellos para desempeñar una funcionalidad común. Nuestro grupo part se ha centrado en realizar incrementos para los módulos de booth y postproc, y se detallarán a continuación.
+
+***
+### Descripción de Booth
+***
+El subsistema de Cabina se encarga de mostrar en una interfaz las votaciones que se encuentran en curso. Esta permite a los usuarios acceder al formulario de votación siempre y cuando esta se haya iniciado y el votante esté dentro del censo que le autoriza a votar. Antes de desarrollar los incrementos en este módulo, únicamente se podía acceder a una votación concreta a través de la url, con el identificador específico correspondiente. En cualquier otro caso, se lanzaba un error 404. La funcionalidad principal que se ha añadido ha sido la introducción de una interfaz intermedia que sirva como menú y a partir de ahí poder navegar por la cabina con mayor libertad.
+
+En total  se han producido 4 incrementos en este módulo, con sus respectivas validaciones y pruebas, además de algunas correcciones sobre el sistema que se recibió. Aquí se muestra una lista con todos ellos, que más tarde se detallarán:
+* Mejora de la interfaz de usuario.
+* Implementación de un formulario de sugerencia para nuevos temas sobre los que votar.
+* Implementación de un recuento de votos sobre la propuesta a votar.
+* Garantizar la opacidad de la cabina de voto para los usuarios que no están censados en la votación a la que piensan acceder.
+
+### Vista arquitectónica
+
+El subsistema de booth muestra las votaciones abiertas en las que está censada la persona que le entrega el módulo de voting en forma de un JSON que contiene todos los datos pertenecientes a ella y almacena los resultados cifrados del voto del usuario en el módulo store.
+Además se han hecho llamadas a los módulos de auth para el inicio y la persistencia de la sesión y census a través de una petición a la base de datos para comprobar aquellas votaciones en las que el usuario estaba censado.
+
+### Vista funcional
+
+A continuación se explican en detalle los incrementos funcionales que se han realizado sobre este módulo.
+
+**Mejora de la interfaz de usuario**
+
+Como se detalló al inicio de la descripción de cabina, era necesaria la implementación de una interfaz intermedia a la que el usuario pudiese acceder sin necesidad de ser redirigido directamente a una votación.
+
+**Implementación de un formulario de sugerencia para nuevos temas sobre los que votar**
+
+Una vez se ha dedicado un incremento a la apariencia, se pasa a las funcionalidades que aportan una mayor variedad a la página. Decide, además de ser una plataforma de voto, ahora también será un altavoz para aquel que necesite lanzar una pregunta pero no goce de la capacidad y repercusión suficiente para ello. Se ha pensado por ejemplo en una comunidad de vecinos en la que le puedan llegar sugerencias al administrador para las formule en forma de preguntas a los propios vecinos.   
+
+**Implementación de un recuento de votos sobre la propuesta a votar**
+
+A aquellos usuarios que pertenecen al censo de una votación se les permite ahora ver el número total de personas que han participado en esa encuesta hasta el momento. Para ello, se hace una llamada en la vista de la cabina al módulo store para, mediante un filtro, extraer el número de votos que se han encontrado de una votación. El resultado se muestra en la misma interfaz debajo de la pregunta.
+
+**Garantizar la opacidad de la cabina de voto para los usuarios que no están censados en la votación a la que piensan acceder**
+
+Un incremento que surgió a raíz del desarrollo de los anteriores y sirve como mejora de la seguridad y la privacidad de los asuntos por los que se vota era intentar garantizar al usuario y a aquellos que lanzaban las encuestas que a las votaciones sólo podían acceder las personas que estuviesen registradas en los censos correspondientes. Anteriormente no existía problema para que cualquier usuario autenticado, independientemente de si estaba inscrito en el censo o no, accediese y viese la pregunta que se lanzaba aunque después no se le permitiese votar. Mediante esta funcionalidad hemos garantizado que no sólo desde la página de inicio no se muestren aquellas votaciones en las que no se está censado, si no que incluso el intento de acceso a través de la url se ha limitado.
+
+***
+### Descripción de PostProc
+***
+El subsistema de PostProcesado está pensado para aplicar las leyes electorales sobre los resultados planos obtenidos descifrados en el módulo de mixnet. Este simplemente traduce los datos almacenados en store, para que luego postproc le aplique la fórmula conveniente. Se aplica una ponderación sobre los datos para recalcular el peso de cada voto según la ley que elija aplicar el creador de la votación. De los incrementos implementados, hasta un total de cinco, el más conocido probablemente sea el referido a la ley d'Hont, que corresponde a la ley electoral vigente en España y en otros muchos países. Además se proporciona a partir de ahora soporte para votaciones con más de una pregunta, dándole forma a cuestionarios mayores.
+
+Al igual que en el módulo de booth, todos los incrementos que se han realizado contienen su propio set de pruebas. Se detallan a continuación:
+* Soporte para múltiples preguntas.
+* Ley de paridad
+* Recuento Borda
+* Ley d'Hont
+* Sainte-Laguë
+
+### Vista arquitectónica
+
+Como se ha mencionado previamente, los votos pertenecientes a una votación se almacenan cifrados en el módulo store y se descifran en el subsistema de mixnet. A partir de ahí, el módulo de las votaciones envía un JSON a postproc en el que se indica el tipo de votación elegida junto a las opciones y el valor de los votos y los campos relevantes para procesar los resultados. Una vez se han aplicado las ponderaciones se envía otro JSON al módulo visualizer añadiéndole los valores obtenidos después del postprocesado para que se muestren por pantalla a través de tablas o gráficos. 
+
+### Vista funcional
+
+El JSON que llega al views.py incluye la pregunta con un tipo de procesado y las propias opciones que contiene, entre ellas el número de la opción en sí y los votos recibidos en total para cada una, junto con datos específicos del tipo de procesado. El método de post analiza y compara el type que recibe como parámetro para poder hacer la llamada al método oportuno para que realice el postprocesado.
+
+_Introducir aquí el método post_
+
+**Soporte para múltiples preguntas**
+
+**Ley de paridad**
+
+**Recuento borda**
+
+**Representaciones proporcionales**
+
+## Visión global del proceso de desarrollo
+
+## Entorno de desarrollo
+
+## Ejercicio de propuesta de cambio
+
+## Conclusiones y trabajo futuro
