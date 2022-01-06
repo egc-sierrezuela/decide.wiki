@@ -6,7 +6,7 @@ Este repositorio pertenece al grupo EGC-Sierrezuela correspondiente al proyecto 
 
 
 
-Documentación general del grupo EGC-Veleta:
+Documentación general del grupo EGC-Sierrezuela:
 * Documentación sobre el [Diario del Equipo General](https://github.com/egc-sierrezuela/decide/wiki/Diario-del-Equipo-General)
 * Documentación sobre la [Gestión de Incidencias](https://github.com/egc-sierrezuela/decide/wiki/Gestión-de-Incidencias)
 * Documentación sobre la [Gestión de Commit](https://github.com/egc-sierrezuela/decide/wiki/Gestión-de-Commits)
