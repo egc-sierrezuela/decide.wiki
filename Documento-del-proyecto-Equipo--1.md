@@ -12,8 +12,8 @@
 | [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14)  | Contenido de la celda  |
 
 ## Enlaces de interés:
-* [repositorio de código](https://github.com/egc-sierrezuela1/decide)
-* [sistema desplegado](https://egc-sierrezuela1.herokuapp.com/)
+* [Repositorio de código](https://github.com/egc-sierrezuela1/decide)
+* [Despliegue Heroku](https://egc-sierrezuela1.herokuapp.com/)
 
 ## Indicadores del proyecto
 | Miembro del equipo | Horas | Commits | LoC | Test | Issues | Incremento |
