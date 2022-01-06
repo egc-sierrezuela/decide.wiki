@@ -12,5 +12,5 @@
 | [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14)  | Contenido de la celda  |
 
 ## Enlaces de interés:
-* [repositorio de código](https://github.com/egc-sierrezuela1/decide)
+* [Repositorio de código](https://github.com/egc-sierrezuela1/decide)
 * [Despliegue Heroku](https://egc-sierrezuela1.herokuapp.com/)
