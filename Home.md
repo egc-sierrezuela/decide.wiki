@@ -1,6 +1,6 @@
 Este repositorio pertenece al grupo EGC-Sierrezuela correspondiente al proyecto decide 2021/22. Este proyecto ha sido gestionado por tres subgrupos, accediendo al repositorio de cada uno se puede comprobar la gestión de cada uno:
 
-* [EGC-Sierrezuela-1](https://github.com/egc-sierrezuela-1/decide) (Cabina y Postprocesado)
+* [EGC-Sierrezuela-1](https://github.com/egc-sierrezuela1/decide) (Cabina y Postprocesado)
 * EGC-Sierrezuela-2
 * EGC-Sierrezuela-3
 
