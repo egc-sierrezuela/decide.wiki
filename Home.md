@@ -2,7 +2,7 @@ Este repositorio pertenece al grupo EGC-Sierrezuela correspondiente al proyecto 
 
 * [EGC-Sierrezuela-1](https://github.com/egc-sierrezuela1/decide) (Cabina y Postprocesado)
 * EGC-Sierrezuela-2
-* EGC-Sierrezuela-3
+* [EGC-Sierrezuela-3](https://github.com/egc-sierrezuela-3/decide) (Votación, Visualización y Censo)
 
 
 
