@@ -2,8 +2,13 @@ A la hora de hacer los commits durante el desarrollo del trabajo, el equipo segu
 
 Titulo: 
 ###########################################################
+<br><br>
 Mensaje:
 
+
+
+<br><br>
+Nota* El equipo de desarrollo egc-sierrezuela1 ha añadido también a sus commit las siguientes líneas explicativas:
 Que queda por hacer:
 
 ID:
