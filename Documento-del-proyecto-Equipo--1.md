@@ -21,7 +21,7 @@
 | [Danko, Siamion](https://github.com/siadan) | HH  | XX  | YY  | ZZ  | II  | Descripción breve  |
 | [Figueroa Gómez, Servando](https://github.com/Servandofg12)  | HH  | XX  | YY  | ZZ  | II  | Descripción breve  |
 | [Ramos Arrondo, Javier](https://github.com/javramarr1) | HH  | XX  | YY  | ZZ  | II  | Descripción breve  |
-| [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14) | HH  | XX  | YY  | ZZ  | II  | Descripción breve  |
+| [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14) | 60  | 17  | 516  | 6  | 12 | Desarrollo de login y formulario del modulo cabina, así como mejorar su interfaz gráfica. Desarrollo en la integración con los distintos tipos de recuento y votación. |
 
 ## Integración con otros equipos
 * [Decide-part-sierrezuela-3](https://github.com/egc-sierrezuela-3/decide): 
