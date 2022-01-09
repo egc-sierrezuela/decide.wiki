@@ -28,8 +28,8 @@
    * EGC-PART-SIERREZUELA-3: María García Cáceres, Raúl Parrado Gordón, Jesús Roldán Cadena y Lucía Torres Gómez.
 * **Acuerdos tomados:**
    * Acuerdo 2021-02-01: Se ha acordado realizar una integración entre el equipo egc-part-sierrezuela-1 y el equipo egc-part-sierrezuela-3 de los módulos cabina, votaciones y post-procesado.
-* Acuerdo 2021-02-02: Se ha acordado realizar una integración entre el equipo egc-part-sierrezuela-1 y el equipo egc-part-sierrezuela-3 de los módulos post-procesado y visualizer
-* Acuerdo 2021-02-03: Se han acordado realizar una integración entre el equipo egc-part-sierrezuela-2 y el equipo egc-part-sierrezuela-3 de los módulos authentication y censo
+   * Acuerdo 2021-02-02: Se ha acordado realizar una integración entre el equipo egc-part-sierrezuela-1 y el equipo egc-part-sierrezuela-3 de los módulos post-procesado y visualizer
+   * Acuerdo 2021-02-03: Se han acordado realizar una integración entre el equipo egc-part-sierrezuela-2 y el equipo egc-part-sierrezuela-3 de los módulos authentication y censo
 
 ## ACTA 2021-03
 * **Fecha: 10/12/2021 - Duración: 1 hora**
