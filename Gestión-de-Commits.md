@@ -9,6 +9,7 @@ Mensaje:
 
 <br><br>
 Nota* El equipo de desarrollo egc-sierrezuela1 ha añadido también a sus commit las siguientes líneas explicativas:
+<br><br>
 Que queda por hacer:
 
 ID:
