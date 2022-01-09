@@ -1,5 +1,5 @@
 # Decide-part-sierrezuela-1
-* Grupo: 1
+* grupo: 1
 * Curso escolar: 2021/2022
 * Asignatura: Evolución y Gestión de la Configuración.
 
@@ -7,13 +7,13 @@
 | Miembros | Implicacion |
 | ------------- | ------------- |
 | [Danko, Siamion](https://github.com/siadan)  | Contenido de la celda  |
-| [Figueroa Gómez, Servando](https://github.com/Servandofg12)  | 10  |
-| [Ramos Arrondo, Javier](https://github.com/javramarr1)  | 10 |
-| [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14)  | 10 |
+| [Figueroa Gómez, Servando](https://github.com/Servandofg12)  | Contenido de la celda  |
+| [Ramos Arrondo, Javier](https://github.com/javramarr1)  | Contenido de la celda  |
+| [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14)  | Contenido de la celda  |
 
 ## Enlaces de interés:
-* [Repositorio de código](https://github.com/egc-sierrezuela1/decide)
-* [Despliegue Heroku](https://egc-sierrezuela1.herokuapp.com/)
+* [repositorio de código](https://github.com/egc-sierrezuela1/decide)
+* [sistema desplegado](https://egc-sierrezuela1.herokuapp.com/)
 
 ## Indicadores del proyecto
 | Miembro del equipo | Horas | Commits | LoC | Test | Issues | Incremento |
@@ -73,31 +73,129 @@ A continuación se explican en detalle los incrementos funcionales que se han re
 
 **Mejora de la interfaz de usuario**
 
-Como se detalló al inicio de la descripción de cabina, era necesaria la implementación de una interfaz intermedia a la que el usuario pudiese acceder sin necesidad de ser redirigido directamente a una votación.
+Como se detalló al inicio de la descripción de cabina, era necesaria la implementación de una interfaz intermedia a la que el usuario pudiese acceder sin necesidad de ser redirigido directamente a una votación. Para ello, ahora a través de la url `/booth/` se pide un inicio de sesión, tras el cual se muestra una pantalla donde se puede elegir entre entrar a una votación en la que se esté censado o realizar un formulario de sugerencia.
+
+```
+{% block content %}
+<div id="app-booth">
+<nav class="navbar navbar-light bg-info">
+    <a class="navbar-brand" href="#">
+      <img src="../../static/booth/images/decideD.png" width="40" height="30" class="d-inline-block align-top" alt="">
+      Decide
+    </a>
+    {% if usuario_valido == 1 %}
+    <b-navbar-nav class="me-auto" v-if="!signup">
+        <b-nav-item>
+            <a href="{% url "logout" %}">Logout</a>
+        </b-nav-item>
+    </b-navbar-nav>
+    {% endif %}
+</nav>
+<h1 class="display-2">Bienvenido, {{user}}</h1>
+<br>
+<br>
+<table class="table">
+
+    <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Formulario para sugerencias</th>
+          <th scope="col">Puede votar en estas votaciones:</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+          <th scope="row"></th>
+          <td><a id="id_sugerencias" href="sugerenciaformulario/">Formulario de sugerencia</a></td>
+          <td>
+            {% for s in sol %}
+            <p>ID del voto: {{s}} <a href="{{s}}">Acceder a la cabina del voto</a></p>
+            {% endfor %} 
+        </td>
+        </tr>
+</table>
+
+<div class="rounded mx-auto d-block" >
+    <img src="../../static/booth/images/votaciones.png"
+  </div>
+{% endblock %}
+```
+
+Aquí se puede ver el bloque de contenido de la página de inicio creada, donde en primer lugar se comprueba que el usuario sea válido para permitirle el acceso. Una vez verificada la identidad se muestran el enlace a la página del formulario de sugerencia y aquellas votaciones abiertas en las que el votante está censado. Esa información se recibe del método `get_pagina_inicio(request)` del `views.py`, que es el siguiente.
+
+```
+@login_required(login_url="/booth/login")
+def get_pagina_inicio(request):
+    res = []
+    sol = []
+    template = 'booth/inicio.html'
+    user_actual = request.user
+    usuario_valido = User.objects.all().filter(id=user_actual.id).count()
+    num_censos_votante_actual = Census.objects.all().filter(voter_id=user_actual.id).count()
+    censos_votante_actual = Census.objects.all().filter(voter_id=user_actual.id)
+    for censo in censos_votante_actual:
+        voto_valido = Voting.objects.all().filter(id=censo.voting_id)
+        if voto_valido[0].end_date != None:
+            if voto_valido[0].end_date.strftime('%Y-%m-%d %H:%M') < datetime.today().strftime('%Y-%m-%d %H:%M'):
+                res.append(True)
+                sol.append(censo.voting_id)
+        else:
+            res.append(False)
+            sol.append(censo.voting_id )
+    x = list(zip(res,sol))
+    u = []
+    for t,y in x:
+        if t == False:
+            u.append(y)
+    sol = u
+    return render(request, template, {"censos": censos_votante_actual, "num_censos":num_censos_votante_actual,
+            "user":user_actual, "usuario_valido": usuario_valido,"res":res,"sol":sol})
+```
+
+Como se puede observar, previamente al método se exige que se haya iniciado la sesión para que se muestre la vista.
 
 **Implementación de un formulario de sugerencia para nuevos temas sobre los que votar**
 
-Una vez se ha dedicado un incremento a la apariencia, se pasa a las funcionalidades que aportan una mayor variedad a la página. Decide, además de ser una plataforma de voto, ahora también será un altavoz para aquel que necesite lanzar una pregunta pero no goce de la capacidad y repercusión suficiente para ello. Se ha pensado por ejemplo en una comunidad de vecinos en la que le puedan llegar sugerencias al administrador para las formule en forma de preguntas a los propios vecinos.   
+Una vez se ha dedicado un incremento a la apariencia, se pasa a las funcionalidades que aportan una mayor variedad a la página. Decide, además de ser una plataforma de voto, ahora también será un altavoz para aquel que necesite lanzar una pregunta pero no goce de la capacidad y repercusión suficiente para ello. Se ha pensado por ejemplo en una comunidad de vecinos en la que le puedan llegar sugerencias al administrador para las formule en forma de preguntas a los propios vecinos.
+
+En el formulario se exigen un título, la fecha en la que se pretenda hacer y un cuadro de texto para que la persona exponga los motivos que le llevan a sugerir esa votación.   
 
 **Implementación de un recuento de votos sobre la propuesta a votar**
 
 A aquellos usuarios que pertenecen al censo de una votación se les permite ahora ver el número total de personas que han participado en esa encuesta hasta el momento. Para ello, se hace una llamada en la vista de la cabina al módulo store para, mediante un filtro, extraer el número de votos que se han encontrado de una votación. El resultado se muestra en la misma interfaz debajo de la pregunta.
 
+`context['votos'] = Vote.objects.all().filter(voting_id=voting_id).count()`
+
+Se pasa por el context la petición de los votos pertenecientes a la votación a la que se ha accedido y se traslada el dato a la vista.
+
 **Garantizar la opacidad de la cabina de voto para los usuarios que no están censados en la votación a la que piensan acceder**
 
 Un incremento que surgió a raíz del desarrollo de los anteriores y sirve como mejora de la seguridad y la privacidad de los asuntos por los que se vota era intentar garantizar al usuario y a aquellos que lanzaban las encuestas que a las votaciones sólo podían acceder las personas que estuviesen registradas en los censos correspondientes. Anteriormente no existía problema para que cualquier usuario autenticado, independientemente de si estaba inscrito en el censo o no, accediese y viese la pregunta que se lanzaba aunque después no se le permitiese votar. Mediante esta funcionalidad hemos garantizado que no sólo desde la página de inicio no se muestren aquellas votaciones en las que no se está censado, si no que incluso el intento de acceso a través de la url se ha limitado.
 
+```
+        censos_votante_actual = Census.objects.all().filter(voter_id=voter_id)
+        puede_votar = False
+        for censo in censos_votante_actual:
+            if not puede_votar:
+                if voting_id == censo.voting_id:
+                    puede_votar = True
+        context["puede_votar"] = puede_votar#con esto nos lo llevamos a la vista
+```
+
+Con este bucle y estas condiciones dentro del método `def get_context_data(self, **kwargs)` de la clase de boothView se comprueba si la persona que intenta acceder a la votación está incluida en el censo
+
 ***
 ### Descripción de PostProc
 ***
-El subsistema de PostProcesado está pensado para aplicar las leyes electorales sobre los resultados planos obtenidos descifrados en el módulo de mixnet. Este simplemente traduce los datos almacenados en store, para que luego postproc le aplique la fórmula conveniente. Se aplica una ponderación sobre los datos para recalcular el peso de cada voto según la ley que elija aplicar el creador de la votación. De los incrementos implementados, hasta un total de cinco, el más conocido probablemente sea el referido a la ley d'Hont, que corresponde a la ley electoral vigente en España y en otros muchos países. Además se proporciona a partir de ahora soporte para votaciones con más de una pregunta, dándole forma a cuestionarios mayores.
+El subsistema de PostProcesado está pensado para aplicar las leyes electorales sobre los resultados planos obtenidos descifrados en el módulo de mixnet. Este simplemente traduce los datos almacenados en store, para que luego postproc le aplique la fórmula conveniente. Se aplica una ponderación sobre los datos para recalcular el peso de cada voto según la ley que elija aplicar el creador de la votación. De los incrementos implementados, hasta un total de cinco, el más conocido probablemente sea el referido a la ley d'Hont, que corresponde a la ley electoral vigente en España y en otros muchos países.
 
 Al igual que en el módulo de booth, todos los incrementos que se han realizado contienen su propio set de pruebas. Se detallan a continuación:
-* Soporte para múltiples preguntas.
 * Ley de paridad
 * Recuento Borda
 * Ley d'Hont
 * Sainte-Laguë
+
+El soporte para múltiples preguntas estaba pensado para su implementación, y de hecho se trabajó sobre él. Sin embargo, por pequeños problemas de coordinación, se han decidido eliminar finalmente los progresos sobre esa funcionalidad y dejarla como incremento futuro.
 
 ### Vista arquitectónica
 
@@ -107,20 +205,227 @@ Como se ha mencionado previamente, los votos pertenecientes a una votación se a
 
 El JSON que llega al views.py incluye la pregunta con un tipo de procesado y las propias opciones que contiene, entre ellas el número de la opción en sí y los votos recibidos en total para cada una, junto con datos específicos del tipo de procesado. El método de post analiza y compara el type que recibe como parámetro para poder hacer la llamada al método oportuno para que realice el postprocesado.
 
-_Introducir aquí el método post_
+```
+def post(self, request):      
 
-**Soporte para múltiples preguntas**
+        out = []
+        questions = request.data
+
+        for q in questions:
+            result = None
+            t = q['type']
+            opts = q['options']
+
+            if t == 'IDENTITY':
+                result = self.identity(opts)
+            if t == 'BORDA':
+                result = self.borda(opts)
+            if t == 'EQUALITY':
+                result = self.equality(opts)
+            if t == 'SAINTE_LAGUE' or t == 'HONDT':
+                result = self.proportional_representation(opts, t)
+                
+            out.append({'type': t, 'options': result})
+
+        return Response(out)
+```
+
+Esta función que se muestra a continuación sirve para hacer un postprocesado básico, sin aplicar ningún valor proporcional a los votos, simplemente los traslada. Es la función creada por defecto, junto a la que se han añadido los nuevos métodos a partir de leyes diferentes.
+
+```
+    def identity(self, options):
+        out = []
+
+        for opt in options:
+            out.append({
+                **opt,
+                'postproc': opt['votes'],
+            })
+
+        out.sort(key=lambda x: -x['postproc'])
+        return out
+```
+
+
+Como se puede observar, la request posee un campo `type` que indica el tipo de recuento que se va a aplicar en ese postprocesado. Se llama a las funciones que se han implementado y se van a explicar a continuación, y son estas las que devuelven el resultado concreto.
 
 **Ley de paridad**
 
+La primera forma de recuento añadida ha sido la ley de paridad. Gracias a ella se permite que, dependiendo del número de hombres y mujeres que participan en la votación, los votos se ponderen para conseguir que los votos de ambos géneros tengan el mismo valor. Por ejemplo, supongamos que en una encuesta participan 5 hombres y 7 mujeres, pues la fórmula se encargará de regular los coeficientes para que el peso de los votos de los hombres se equiparen a los de las mujeres, en un modelo que busca la igualdad.
+
+```
+    def equality(self, options):
+        out = []
+        n_women = 0
+        n_men = 0
+        rel = 0.
+        is_men_greater = False
+
+        for opt in options:
+            n_women += opt['votes_women']
+            n_men += opt['votes_men']
+
+        if n_women > n_men:
+            rel = n_men/n_women
+        else:
+            rel = n_women/n_men
+            is_men_greater = True
+
+        for opt in options:
+            votes = 0
+            if is_men_greater:
+                votes = opt['votes_women'] + opt['votes_men']*rel
+            else:
+                votes = opt['votes_men'] + opt['votes_women']*rel
+
+            out.append({
+                **opt,
+                'postproc': round(votes),
+            })
+
+        out.sort(key=lambda x: -x['postproc'])
+        return out
+```
+
+Para la aplicación de la ley de paridad, lo primero que se comprueba es el género predominante sobre el total de votantes para obtener la relación de proporcionalidad
+
 **Recuento borda**
+
+Algo diferente y más complejo al modelo de votación anterior es el recuento Borda. Se necesita para poder aplicar este tipo de postprocesado la posibilidad de votar según un orden de preferencia, y no elegir simplemente una opción. El votante ordena las opciones en función de sus gustos de mayor a menor y a partir de entonces se aplican las ponderaciones. El proceso de Borda es el siguiente. En primer lugar, se le asigna un coeficiente n menor o igual al número de opciones al valor preferido en la ordenación. Acto seguido se continúa con el siguente elemento de la lista, el que se multiplica por un coeficiente de n-1. Con los valores sucesivos en el orden de preferencia se aplica el mismo procedimiento hasta que el último elemento de la lista tenga un coeficiente multiplicador de 1.
+
+```    
+    def borda(self, options):
+        out = []
+
+        for opt in options:
+            votos = 0
+            preference = 0
+            #Numero total de votos por questions para ordenar por preferencia
+            n = len(opt['votes'])        
+            while preference < n:
+                #Preference es una variable que indica el orden de preferencia de las respuestas a las questions de las votaciones
+                votos += (n-preference)* opt['votes'][preference]
+                preference +=1
+            out.append({
+                    **opt,
+                    'postproc': votos,
+                })
+
+        out.sort(key=lambda x: -x['postproc'])
+        return out
+```
+
+Para el recuento a través de Borda se ha comprobado que todos los votantes ponen el mismo número de opciones a considerar. Aquellos que tengan una lista de un tamaño diferente se consideraran votos nulos. En las iteraciones se han declarado dos variables. La primera de ellas, `n`, indica el tamaño de la lista de votos para aplicarlo sobre el primer coeficiente. `Preference` indica el lugar en el orden en el que se encuentra el voto actual para extraerlo de la lista y aplicarle el descuento sobre el coeficiente.
 
 **Representaciones proporcionales**
 
+Los sistemas de representación proporcionales son aquellos sistemas electorales en los que el porcentaje de votos escrutados sobre cada opción determina de una manera proporcional el valor de los mismos en el resultado final. Este tipo de leyes pueden resultar muy beneficiosas porque el umbral de votos desperdiciados, o que poseen un valor bajo, es casi insignificante. Además es muy útil para que se disminuya la diferencia en peso entre zonas con censos muy extensos de aquellas con censos más reducidos, véase en el sistema electoral de nuestro país, siguiendo la ley d'Hont. Por contra, es mucho más difícil obtener sorpresas en votaciones en las que ya existen opciones asentadas.
+
+La ley d'Hont se trata de un método de promedio mayor utilizado en numerosos países para el reparto de votos en escaños. El proceso aplicado es el siguiente: primero obtenemos la opción con mayor número de votos y le asignamos un escaño o punto. Seguidamente, dividimos los votos de esa opción entre el número de puntos que tiene actualmente más 1 y lo almacenamos. Este resultado es el que ahora se va a utilizar como número de votos de la opción que ha obtenido el punto en la comparativa con los demás resultados de la votación. Este procedimiento se repite hasta que se hayan asignado todos los puntos o escaños.
+
+El sistema de Sainte-Lagüe se basa en el mismo principio de promedio mayor que la ley d’Hont. Sin embargo, este método penaliza con mayor severidad los partidos o opciones que ya hayan obtenido algún punto para que el reparto de escaños se haga de forma más equitativa. La penalización consiste en dividir el número de votos de la opción que ha conseguido un punto según la siguiente fórmula: n = nº de votos / (2*puntos obtenidos +1), donde el n obtenido es el nuevo número de votos que se va ha usar en la siguiente comparación.
+
+```
+    def proportional_representation(self, options, type): #EGC-GUADALENTIN
+        out = []
+        votes = []
+        points_for_opt = []
+        #Sainte Lague reparte los escaños de forma más equitativa, penalizando en mayor medida mientras más escaños tenga una opción
+        multiplier = 2 if type == 'SAINTE_LAGUE' else 1
+        points = options[0]['points']
+        zero_votes = True
+
+        for i in range(0, len(options)):
+            votes.append(options[i]['votes'])
+            points_for_opt.append(0)
+            if zero_votes is True and options[i]['votes'] != 0:
+                zero_votes = False
+
+        if zero_votes is False:
+            for i in range(0, points):
+                max_index = votes.index(max(votes))
+                points_for_opt[max_index] += 1
+                votes[max_index] = options[max_index]['votes'] / (multiplier * points_for_opt[max_index] + 1)
+
+        for i in range(0, len(options)):
+            out.append({
+                **options[i],
+                'postproc': points_for_opt[i],
+            })
+
+        out.sort(key=lambda x: (-x['postproc'], -x['votes']))
+        return out
+```
+Para ambas leyes se utiliza el mismo método, sin embargo existe un parámetro tipo que especifica de cual de las dos fórmulas se trata para que el multiplicador tenga un valor u otro. Ese coeficiente será de 2 en el caso de Sainte-Laguë, y 1 si se aplica la ley d'Hont.
+
+
+
 ## Visión global del proceso de desarrollo
+Para afrontar el proceso de desarrollo para la implementación de nuestros incrementos, lo hemos dividido en diferentes etapas: _Creación de incidencias, Desarrollo, Revisión, Testeo e Integración_. Todas estas etapas, a excepción de la _Integración_, se realizan en el repositorio del subgrupo que se encarga de la implementación del correspondiente incremento. En el caso de la _Integración_, se realiza en el repositorio general del equipo.
+
+### Creación de incidencias
+Esta es la primera fase del proceso de desarrollo de un cambio o incremento. En esta etapa se deben crear las `Issues` de GitHub tal y como viene explicado en el documento de [Gestión de Incidencias](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-Incidencias) de la wiki. Por lo general, las incidencias se crean por el Project Manager designado por cada grupo en la columna `Propuestas de cambio`, que más tarde se tendrán que aprobar por todo el grupo para pasarlas a `To Do`. Una vez realizado este procedimiento, se puede comenzar con la etapa de _Desarrollo_.
+
+### Desarrollo
+Esta etapa comienza cuando un desarrollador decide abordar una incidencia, moviéndola de la columna `To Do` a la de `In Progress`. Acto seguido, el desarrollador debe crear una nueva rama, tal y como viene descrito en el documento de [Gestión de Código Fuente](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-C%C3%B3digo-Fuente) de la wiki, y comenzar el seguimiento del tiempo de desarrollo mediante la aplicación Clockify. Si la tarea a realizar es de documentación, no es necesario crear una rama nueva, simplemente se procede a editar el documento correspondiente de la wiki.
+
+Para comenzar a trabajar en la incidencia, se debe tener el repositorio clonado en local. Si no se cumple con este requisito, se debe realizar un `git clone ‘url del repositorio correspondiente’`. Si ya tiene el repositorio en local, se debe actualizar los archivos con los cambios en remoto, si los hubiese, mediante el comando `git pull`. Finalmente se debe cambiar a la rama creada anteriormente para el desarrollo con el comando `git checkout ‘nombre de la rama’`. Una vez realizados estos pasos, da comienzo la implementación del código.
+
+Si la tarea a realizar está asignada a varios desarrolladores debido a su complejidad, se aplicará la técnica de “Pair Programming” con la ayuda de un programa de comunicación como Discord.
+
+Cuando se haya terminado con la implementación y probado que funciona en local, se debe realizar un `git commit` con los cambios utilizando la plantilla descrita en el documento [Gestión de Commits](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-Commits) de la wiki. Una vez realizado este paso, se procede a la fase de _Testeo_.
+
+### Testeo
+Esta fase sólo tiene lugar si la tarea realizada es de código, debido a que la documentación, como es comprensible, no requiere de tests.
+
+En esta etapa se deben crear los tests de la funcionalidad implementada durante el desarrollo. Para ello, el desarrollador debe crear una nueva rama test, tal y como viene descrito en el documento de [Gestión de Código Fuente](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-C%C3%B3digo-Fuente) de la wiki, y comenzar el seguimiento del tiempo mediante la aplicación Clockify. Ahora se procede a realizar un procedimiento similar al descrito en la fase de desarrollo: se debe actualizar el repositorio local con el comando `git pull` y cambiar a la rama test creada con anterioridad mediante el uso del comando `git checkout ‘nombre de la rama’`. Una vez realizados estos pasos, se implementarán los tests de la funcionalidad, teniendo siempre en consideración los diferentes escenarios posibles que se pueden producir durante el uso cotidiano de la aplicación. Cuando se haya finalizado la implementación de todos los tests, se debe probar que se ejecutan satisfactoriamente en local.
+
+En este momento, el desarrollador debe crear una `pull request` a la rama `develop` y la incidencia debe pasar a la columna `In Review`, dando paso a la siguiente etapa.
+
+### Revisión
+En esta fase un miembro del grupo que no haya trabajado en esa tarea debe revisar que la implementación del compañero sea correcta y no provoque errores. Una vez revisado, el revisor moverá la incidencia a la columna `Done`, cerrará la `Issue` y se dará por concluida la tarea. En caso de que la implementación sea deficiente, éste informará al miembro del grupo correspondiente a la tarea realizada y la moverá a `To do` para que se repita el proceso desde el principio.
+
+En el caso de que se trate de una tarea de documentación, el revisor deberá ver que el documento en cuestión esté bien redactado y sin errores de ningún tipo. Una vez revisado, el revisor moverá la incidencia a la columna `Done`, cerrará la `Issue` y se dará por concluida la tarea. En caso de que la documentación sea deficiente, éste informará al miembro del grupo correspondiente a la tarea realizada y la moverá a `To do` para que se repita el proceso desde el principio.
+
+### Integración
+Para dar comienzo a esta fase del desarrollo, se debe crear en el repositorio general las tareas, tal y como viene detallado en el documento [Gestión de Incidencias](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-Incidencias) de la wiki, correspondientes a la integración de los distintos módulos. Una vez creadas las tareas  y asignados los participantes de ambos grupos, estos deben hacer una reunión, que comenzará cuando la tarea se haya movido a la columna `In Progress`, en la que se llevará a cabo la integración de las funcionalidades implementadas por ambos grupos. Durante dicha reunión también se procede a arreglar los errores y conflictos que pueden surgir en la integración. Una vez terminada, la tarea se moverá a la columna `Done` y se dará por terminada.
+
 
 ## Entorno de desarrollo
+
+Todos los miembros del equipo han optado por utilizar el sistema operativo de Linux instalado para el desarrollo del proyecto. Esto no fue así desde el primer instante, ya que existen varias alternativas que se fueron descartando o dejando de utilizar porque no cumplían todos los requisitos mínimos necesarios para el correcto funcionamiento de las herramientas, o su rendimiento estaba por debajo de las expectativas. Máquinas virtuales como VirtualBox ni se han llegado a plantear como una opción. Aunque todos los integrantes del grupo tienen como sistema principal Windows para el uso diario, la instalación de Ubuntu (de distintas maneras) ha resultado ser la opción correcta.
+
+**WSL**, o Windows Subsystem for Linux, es un subsistema de Windows que aporta una interfaz que simula un Kernel de Linux, y permite correr aplicaciones propias de Ubuntu dentro del propio sistema Windows. Un miembro del equipo decidió utilizar esta vía hasta la aparición de la necesidad del uso de contenedores. Dado que no se trata de un kernel de Linux real, no se permiten realizar operaciones que involucren a su núcleo, como la construcción de controladores o cualquier otro movimiento que lo involucre y dependan de él, como es el caso de Docker.
+
+### Ubuntu
+
+Para instalar el sistema operativo, algunos han optado por hacer una partición del disco, mientras que otros se han decidido a conectar una memoria externa. En cualquier caso, es necesaria la descarga de la imagen de Linux en un USB preparado para el arranque con algún programa externo, como Rufus, para la instalación.
+
+Se reinicia el ordenador y se accede a la BIOS para arrancar el sistema desde el USB. Al no tener todos los miembros el mismo terminal, las BIOS están organizadas de manera similar, pero diferentes. Pese a esto, todas deben tener un apartado de `boot` o arranque donde se puede elegir la opción deseada para iniciar el equipo. Elegimos la entrada del USB, y a partir de ahí se empieza a instalar el sistema operativo. Durante el proceso de configuración debemos elegir el lugar donde se va a almacenar y el tamaño del disco que se le debe asignar. Una vez tengamos se terminen de suceder las ventanas de configuración tendremos todo listo y ya podremos comenzar a navegar a través de un sistema Linux. Faltaría entonces instalar las herramientas de trabajo necesarias para comenzar con el proyecto.
+
+### Herramientas para el desarrollo del proyecto
+
+Como entorno de desarrollo IDE, todos los integrantes tienen instalado el **Visual Studio Code** como se recomendaba desde la asignatura, ya que otorga una mayor versatilidad y facilidad para instalar extensiones sobre los lenguajes de programación que otras como Eclipse. Al ser un proyecto a raíz del framework de Django (Django es un framework desarrollado desde una base de Python aunque las vistas de decide combinan otros como Vue y Javascript), se instalaron los plugin de Python y algunos snippets de otros lenguajes como JavaScript para eliminar errores que se muestran en las vistas, que no son tal, pero se suprimen las líneas que subrayan como error al código. El único indispensable es el de Python.
+
+Una vez instalado el Visual Studio, el resto de herramientas se mencionan en las prácticas de la asignatura y se han seguido los procedimientos que se han explicado para su instalación y uso. A continuación se detallará un poco la forma de obtenerlas y cómo trabajar con ellas.
+
+Para completar la instalación del sistema Decide, hay que seguir algún paso más. Teniendo instalado **Python** en el equipo, se debe crear un espacio o **entorno virtual** sobre el que se pueda ejecutar la aplicación durante el desarrollo. Se crea mediante el comando `python3 -m venv <nombre>`, y se activa a través de `source <nombre>/bin/activate`. Si es la primera vez que se trabaja sobre el proyecto, además deberá instalar los requisitos y ajustar la base de datos a su sistema mediante postgres. 
+
+Además del conjunto de pruebas ya existente, se ha descargado la extensión webdriver de Chrome para la creación de test de navegación a través del framework de **Selenium**. Este permite simular los movimientos que ejecutaría un usuario real frente a nuestra aplicación.
 
 ## Ejercicio de propuesta de cambio
 
 ## Conclusiones y trabajo futuro
+
+El trabajo desarrollado en este proyecto por nosotros, el grupo egc-sierrezuela-1, ha pasado por distintas fases a lo largo del proceso, algunas más exitosas y otras en las que no se ha producido la coordinación perfecta para el correcto avance. Sin embargo, gracias a la documentación desarrollada al inicio del proyecto en la que se aclaraban las pautas a seguir en todos los momentos del proceso, se han podido enderezar y reconducir las situaciones de conflicto. En ese aspecto, como grupo part estamos muy satisfechos del camino seguido. Los documentos de gestión se generaron al inicio, por lo que se han consultado desde un primer momento, y se han mantenido un número de reuniones óptima para mantener un seguimiento constante de los progresos individuales de los miembros, por lo que ninguno se retrasado en exceso en tus tareas.
+
+Han surgido varios problemas, en especial en la integración, por que se han tomado decisiones que no han sido las más acertadas y deberían cambiar para futuros proyectos. En primer lugar, la idea de hacer un fork de un repositorio para cada grupo part quizás no haya sido la más brillante, ya que se ocultan más los procesos que va siguiendo cada grupo. Por otro lado, aunque la comunicación ha sido constante a través de servicios de mensajería directa, se han echado en falta más reuniones formales para el seguimiento conjunto como grupo. Y como error más importante, el dejar la integración total con los otros grupos como última tarea ha provocado que se hayan tenido que hacer muchas correcciones, cuando se supone que como mucho habría que hacer algún fix sencillo para terminar de encajar los módulos. Errores a corregir para los próximos proyectos software.
+
+Quedan pendientes como futuras implementaciones una serie de ideas que por diversos motivos se ha decidido no incluir en el proyecto por el momento.
+* Sería interesante añadir finalmente el soporte para múltiples preguntas, que a pesar de que se hicieron issues y se trabajó al respecto, se entendió mal el concepto y se decidió no incluir en la versión final para así evitar errores.
+* Se podría llegar al siguiente nivel en cuanto al formulario de sugerencias. En lugar de simplemente exponer lo que se quiere encuestar, permitir que el usuario cree una votación y sea el administrador quien decida si la lanza. Eso ahorraría trabajo a la persona a cargo de la administración y el usuario estaría seguro que se ha entendido bien lo que solicita.
+* Independientemente de que se implemente la función anterior, podría existir una pantalla en la que el administrador vea muestreadas todas las sugerencias que le han llegado, evitando así que tenga que entrar a la página de `/admin` a consultarlas.
+* Fuera de los módulos asignados a nuestro equipo de trabajo, sería útil hacer 'listas' de censos, es decir, para conjuntos de personas acostumbradas a participar en las mismas votaciones hacer que al crear una votación dirigida a ellos, se pueda seleccionar esa lista y automáticamente aparezcan en el censo todas esas personas.
+* Como un incremento mayor y mucho más costoso, se podría adaptar el código para entregarlo como aplicación móvil, algo mucho más al alcance de todos.
+
+Además de todos estos posibles incrementos, también sería bueno para el funcionamiento de la aplicación comprobar el código ya redactado en busca de posibles mejoras en rendimiento y refactorizaciones. Por último, como se ve en todas las páginas web, el estilo y diseño de la página se están constantemente actualizando, por lo que mejoras en el css deberían siempre estar incluidas como incremento.
