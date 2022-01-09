@@ -13,7 +13,7 @@
 
 ## Enlaces de interés:
 * [repositorio de código](https://github.com/egc-sierrezuela1/decide)
-* [sistema desplegado](https://egc-sierrezuela1.herokuapp.com/)
+* [Despliegue Heroku](https://egc-sierrezuela.herokuapp.com/)
 
 ## Indicadores del proyecto
 | Miembro del equipo | Horas | Commits | LoC | Test | Issues | Incremento |
