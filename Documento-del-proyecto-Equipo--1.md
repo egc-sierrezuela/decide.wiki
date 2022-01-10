@@ -431,11 +431,9 @@ deploy:
           heroku_app_name: "egc-sierrezuela"
           heroku_email: "sierrezueladecide@gmail.com"
     - run: heroku run -a egc-sierrezuela sh -c "python decide/manage.py shell -c \"from django.contrib.auth.models import User; User.objects.filter(username='admin') or User.objects.create_superuser('admin', 'admin@example.com', 'admin')\""
-
-Como se puede observar, utiliza la api key de Heroku y un comando para lanzar el despliegue
 ```
 
-
+Como se puede observar, utiliza la api key de Heroku y un comando para lanzar el despliegue
 
 ## Ejercicio de propuesta de cambio
 Se propone como cambio en el proyecto realizar una pequeña modificación al recuento de votos según el método de representación proporcional, de forma que al emplear la ley D'Hondt, se aplique una penalización mayor a las opciones por punto conseguido. Para ello, se seguirán los pasos y reglas establecidos en los documentos [Gestión de Incidencias](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-Incidencias), [Gestión de Código Fuente](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-C%C3%B3digo-Fuente) y [Gestión de Commits](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-Commits). 
