@@ -7,7 +7,7 @@
 * **Fecha: 25/11/2021 - Duración: 45 minutos**
 * **Asistentes:** 
    * EGC-PART-SIERREZUELA-1: Servando Figueroa Gómez, Javier Ramos Arrondo y Francisco Javier Rodríguez Elena.
-   * EGC-PART-SIERREZUELA-2: Jorge Hernestrosa-Ruiz Ruiz, Iván Romero Costa y Alejandro Sanabria Cabeza.
+   * EGC-PART-SIERREZUELA-2: Jorge Ruiz-Henestrosa Ruiz, Iván Romero Costa y Alejandro Sanabria Cabeza.
    * EGC-PART-SIERREZUELA-3: María García Cáceres, Raúl Parrado Gordón, Jesús Roldán Cadena y Lucía Torres Gómez.
 * **Acuerdos tomados:**
    * Acuerdo 2021-01-01: Las reuniones con los otros grupos de sierrezuela se mantendrán de manera online en el nuevo servidor de Discord creado.
@@ -24,7 +24,7 @@
 * **Fecha: 30/11/2021 - Duración: 30 minutos**
 * **Asistentes:** 
    * EGC-PART-SIERREZUELA-1: Servando Figueroa Gómez, Javier Ramos Arrondo y Francisco Javier Rodríguez Elena.
-   * EGC-PART-SIERREZUELA-2: Jorge Hernestrosa-Ruiz Ruiz, Iván Romero Costa y Alejandro Sanabria Cabeza.
+   * EGC-PART-SIERREZUELA-2: Jorge Ruiz-Henestrosa Ruiz, Iván Romero Costa y Alejandro Sanabria Cabeza.
    * EGC-PART-SIERREZUELA-3: María García Cáceres, Raúl Parrado Gordón, Jesús Roldán Cadena y Lucía Torres Gómez.
 * **Acuerdos tomados:**
    * Acuerdo 2021-02-01: Se ha acordado realizar una integración entre el equipo egc-part-sierrezuela-1 y el equipo egc-part-sierrezuela-3 de los módulos cabina, votaciones y post-procesado.
@@ -35,7 +35,7 @@
 * **Fecha: 10/12/2021 - Duración: 1 hora**
 * **Asistentes:** 
    * EGC-PART-SIERREZUELA-1: Servando Figueroa Gómez, Javier Ramos Arrondo y Francisco Javier Rodríguez Elena.
-   * EGC-PART-SIERREZUELA-2: Jorge Hernestrosa-Ruiz Ruiz, Iván Romero Costa y Alejandro Sanabria Cabeza.
+   * EGC-PART-SIERREZUELA-2: Jorge Ruiz-Henestrosa Ruiz, Iván Romero Costa y Alejandro Sanabria Cabeza.
    * EGC-PART-SIERREZUELA-3: María García Cáceres, Raúl Parrado Gordón, Jesús Roldán Cadena y Lucía Torres Gómez.
 * **Acuerdos tomados:**
    * Acuerdo 2021-03-01: Se han revisado las tareas realizadas hasta el momento y se ha aprobado el trabajo hecho. 
@@ -45,7 +45,7 @@
 * **Fecha: 23/12/2021 - Duración: 1 hora**
 * **Asistentes:** 
    * EGC-PART-SIERREZUELA-1: Servando Figueroa Gómez, Javier Ramos Arrondo y Francisco Javier Rodríguez Elena.
-   * EGC-PART-SIERREZUELA-2: Jorge Hernestrosa-Ruiz Ruiz, Iván Romero Costa y Alejandro Sanabria Cabeza.
+   * EGC-PART-SIERREZUELA-2: Jorge Ruiz-Henestrosa Ruiz, Iván Romero Costa y Alejandro Sanabria Cabeza.
    * EGC-PART-SIERREZUELA-3: María García Cáceres, Raúl Parrado Gordón, Jesús Roldán Cadena y Lucía Torres Gómez.
 * **Acuerdos tomados:**
    * Acuerdo 2021-04-01: Se han revisado las tareas realizadas hasta el momento y se ha aprobado el trabajo hecho. 
@@ -72,7 +72,7 @@
 ## ACTA 2022-02
 * **Fecha: 07/01/2022 - Duración: 4 horas y 30 minutos**
 * **Asistentes:** 
-   * EGC-PART-SIERREZUELA-2: Fernando González García, Jorge Hernestrosa-Ruiz Ruiz, Iván Romero Costa y Alejandro Sanabria Cabeza.
+   * EGC-PART-SIERREZUELA-2: Fernando González García, Jorge Ruiz-Henestrosa Ruiz, Iván Romero Costa y Alejandro Sanabria Cabeza.
    * EGC-PART-SIERREZUELA-3: María García Cáceres, Raúl Parrado Gordón y Jesús Roldán Cadena.
 * **Acuerdos tomados:**
    * Acuerdo 2022-02-01: Se ha realizado la integración entre autenticación y censo. 
