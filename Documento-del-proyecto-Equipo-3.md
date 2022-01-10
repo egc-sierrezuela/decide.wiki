@@ -46,19 +46,17 @@ Concretamente, nuestro equipo se ha centrado en mejorar los módulos censo, visu
 [Pintado de gráficas en visualización](https://github.com/egc-sierrezuela-3/decide/wiki/Documento-del-proyecto#39-pintado-de-gr%C3%A1ficas-en-visualizaci%C3%B3n): Esta funcionalidad consiste en representar los datos en tiempo real para aquellas votaciones que se encuentran en progreso de una manera mucho más visual.
 
 Para minimizar el número de fallos se han realizado pruebas. Cuando un incremento funcional terminaba de desarrollarse, inmediatamente se realizaban pruebas para comprobar que la aplicación se comportaba de la manera esperada. En concreto, se han realizado pruebas unitarias, para probar pequeñas partes del código, y pruebas de navegación, para probar recorridos complejos por la aplicación. 
-La aplicación, por otro lado, ha sido desplegada en remoto mediante la Plataforma como Servicio Heroku. Además, esta ha sido desplegada también mediante contenedores gracias a la herramienta Docker. Sin embargo, para desarrollar la aplicación, nuestro equipo ha optado por el uso de entornos virtuales de Python mediante virtualenv.
+La aplicación, por otro lado, ha sido desplegada en remoto mediante la Plataforma como Servicio Heroku. Además, esta ha sido desplegada también mediante máquinas virtuales gracias a la herramienta Vagrant. Sin embargo, para desarrollar la aplicación, nuestro equipo ha optado por el uso de entornos virtuales de Python mediante virtualenv.
 
 Finalmente, se ha utilizado un servidor de Integración Continua para la ejecución de las pruebas de manera automática, así como el despliegue continuo de la aplicación en Heroku. Para ello, se ha utilizado la herramienta GitHub Actions, en la que hemos definido un workflow que contiene dos jobs y  que se ejecuta cuando se realiza un push sobre la rama de integración continua.
 
 ### Herramientas usadas para la medición de las métricas
 
-**GitHub**. Se ha usado para obtener los commits y las incidencias de los miembros del equipo, además, podemos conocer los incrementos funcionales también accediendo al apartado Projects de GitHub.
+**GitHub**. Se ha usado para obtener los commits y las líneas de código del apartado `Insights`. Además, las métricas sobre incidencias se han obtenido del apartado `Issues`.
 
 ### Integración con otros equipos
 
-La integración con otros equipos viene detallada en el apartado Integración con otros equipos del Documento-del-proyecto. Como resumen, debemos conocer que nos hemos integrado con 2 equipos, por lo que nuestro proyecto es de tipo Part. Estos equipos tienen desplegados sus proyectos individuales en sus respectivos repositorios Sierrezuela-part-1 y Sierrezuela-part-2, y la integración se ha realizado en el proyecto general llamado egc-sierrezuela.
-
-Los cambios realizados en los módulos realizados por estos equipos han afectado a los módulos cabina de votación y visualización, además, se han realizado cambios en el modelo User que también se han tenido que integrar.
+La integración con otros equipos viene detallada en el apartado `Integración con otros equipos` de este mismo documento. Nos hemos integrado con 2 equipos, por lo que nuestro proyecto es de tipo Part. Estos equipos tienen desplegados sus proyectos individuales en sus respectivos repositorios egc-sierrezuela-part-1 y egc-sierrezuela-part-2, y la integración se ha realizado en el proyecto general llamado egc-sierrezuela.
 
 
 ## Descripción del sistema
@@ -240,7 +238,7 @@ Durante el desarrollo del proyecto se han utilizado las siguientes herramientas 
 * **GitHub**. Esta herramienta se ha utilizado como repositorio de código. Con GitHub hemos realizado también la gestión de incidencias gracias al apartado "Projects", en el que se pueden crear diversos tableros. 
 * **GitHub Actions**. Esta herramienta se ha empleado para crear el servidor de integración continua. 
 * **Heroku**, para realizar el despliegue de la aplicación. 
-* **Docker**, para desplegar la aplicación mediante contenedores y aislar las diferentes partes del sistema. 
+* **Vagrant**, para desplegar la aplicación mediante máquinas virtuales y aislar las diferentes partes del sistema. 
 * **Postgres**. Se ha utilizado como base de datos de la aplicación. 
 
 
