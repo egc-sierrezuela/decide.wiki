@@ -18,10 +18,10 @@
 ## Indicadores del proyecto
 | Miembro del equipo | Horas | Commits | LoC | Test | Issues | Incremento |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| [Danko, Siamion](https://github.com/siadan) | 30 | 10  | 400  | 13 | 5 | Implementación de validaciones simples para el formulario de sugerencia, test de carga con Locust para la creación de sugerencias e implementación del recuento D'Hondt y Sainte Lagüe con sus respectivos tests. También se ha implicado en la elaboración de los documentos de la wiki  |
-| [Figueroa Gómez, Servando](https://github.com/Servandofg12)  | HH  | XX  | YY  | ZZ  | II  | Descripción breve  |
+| [Danko, Siamion](https://github.com/siadan) | 30 | 10  | 400  | 13 | 5 | Implementación de validaciones simples para el formulario de sugerencia, test de carga con Locust para la creación de sugerencias e implementación del recuento D'Hondt y Sainte Lagüe. |
+| [Figueroa Gómez, Servando](https://github.com/Servandofg12)  | 60  | 32  | 1920  | 11  | 14  | Desarrollo de login para cabina y formulario del modulo cabina, así como opacar que no pueda votar en los que no tiene permiso de censo. Implicación alta en la integración con los distintos tipos de recuento y votación. Despliegue con máquina virtual y Heroku con integración continua mediante GitHub Actions.  |
 | [Ramos Arrondo, Javier](https://github.com/javramarr1) | HH  | XX  | YY  | ZZ  | II  | Descripción breve  |
-| [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14) | 60  | 19  | 584 | 6  | 12 | Desarrollo de login y formulario del modulo cabina, así como mejorar su interfaz gráfica. Implicación alta en la integración con los distintos tipos de recuento y votación. |
+| [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14) | 60  | 19  | 584 | 6  | 15 | Desarrollo de login para cabina y formulario del modulo cabina, así como mejorar su interfaz gráfica y opacar que no pueda votar en los que no tiene permiso de censo. Implicación alta en la integración con los distintos tipos de recuento y votación.  Despliegue con máquina virtual y Heroku con integración continua mediante GitHub Actions. |
 
 ## Integración con otros equipos
 * [Decide-part-sierrezuela-3](https://github.com/egc-sierrezuela-3/decide): Como el módulo de Voting y de Postproc están estrechamente relacionados entre sí, nos hemos integrado con el equipo 3 para poder aplicar los distintos tipos de recuento sobre las nuevas votaciones que se crean.
