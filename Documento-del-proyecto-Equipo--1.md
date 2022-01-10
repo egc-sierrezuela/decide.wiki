@@ -24,7 +24,7 @@
 | [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14) | 60  | 17  | 584 | 6  | 12 | Desarrollo de login y formulario del modulo cabina, así como mejorar su interfaz gráfica. Implicación alta en la integración con los distintos tipos de recuento y votación. |
 
 ## Integración con otros equipos
-* [Decide-part-sierrezuela-3](https://github.com/egc-sierrezuela-3/decide): 
+* [Decide-part-sierrezuela-3](https://github.com/egc-sierrezuela-3/decide): Como el módulo de Voting y de Postproc están estrechamente relacionados entre sí, nos hemos integrado con el equipo 3 para poder aplicar los distintos tipos de recuento sobre las nuevas votaciones que se crean.
 
 ## Resumen ejecutivo
 
@@ -413,13 +413,13 @@ Para completar la instalación del sistema Decide, hay que seguir algún paso m�
 
 Además del conjunto de pruebas ya existente, se ha descargado la extensión webdriver de Chrome para la creación de test de navegación a través del framework de **Selenium**. Este permite simular los movimientos que ejecutaría un usuario real frente a nuestra aplicación.
 
-## Ejercicio de propuesta de cambio
+
 ## Ejercicio de propuesta de cambio
 Se propone como cambio en el proyecto realizar una pequeña modificación al recuento de votos según el método de representación proporcional, de forma que al emplear la ley D'Hondt, se aplique una penalización mayor a las opciones por punto conseguido. Para ello, se seguirán los pasos y reglas establecidos en los documentos [Gestión de Incidencias](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-Incidencias), [Gestión de Código Fuente](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-C%C3%B3digo-Fuente) y [Gestión de Commits](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-Commits). 
 
 ### Creación de Incidencia
 En primer lugar, se debe crear la incidencia en el tablero de Kanban de GitHub. Para ello, accederemos al [repositorio de nuestro grupo](https://github.com/egc-sierrezuela1/decide), entraremos en Projects y en postproc, puesto que se trata de un cambio en este módulo. Como esta incidencia ha surgido fuera de una reunión, se creará por el desarrollador en la columna `Propuestas de cambio` y se notificará al equipo, para que este le de el visto bueno y lo mueva a la columna `To Do`.
-El Project Manager se encargará de crear la `Issue`, con un título como: "Modificación Ley D'Hondt" y  una descripción como, por ejemplo: "Se modificará el algoritmo de recuento de representación proporcional para que la ley D'Hodnt tenga mayor penalización por punto obtenido". Acto seguido se añadirán las etiquetas `functionality`, `location: backend`, `priority: low` y `type: internal`, debido a que se trata de la implementación de una funcionalidad del backend de prioridad baja y que solo se refiere a nuestro subgrupo. Al crear la `Issue`, GitHub generará un ID automáticamente. Para este ejemplo, supongamos que es #20.
+El Project Manager se encargará de crear la `Issue`, con un título como: "Modificación Ley D'Hondt" y  una descripción como, por ejemplo: "Se modificará el algoritmo de recuento de representación proporcional para que la ley D'Hondt tenga mayor penalización por punto obtenido". Acto seguido se añadirán las etiquetas `functionality`, `location: backend`, `priority: low` y `type: internal`, debido a que se trata de la implementación de una funcionalidad del backend de prioridad baja y que solo se refiere a nuestro subgrupo. Al crear la `Issue`, GitHub generará un ID automáticamente. Para este ejemplo, supongamos que es #20.
 
 ### Creación de rama
 En este paso, lo primero será clonar el repositorio, si es que no lo tenemos ya en local, mediante el comando:
