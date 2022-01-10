@@ -12,7 +12,7 @@
 | [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14)  | 10  |
 
 ## Enlaces de interés:
-* [repositorio de código](https://github.com/egc-sierrezuela1/decide)
+* [Repositorio de código](https://github.com/egc-sierrezuela1/decide)
 * [Despliegue Heroku](https://egc-sierrezuela.herokuapp.com/)
 
 ## Indicadores del proyecto
