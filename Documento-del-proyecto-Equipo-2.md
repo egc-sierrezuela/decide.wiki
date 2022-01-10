@@ -1,3 +1,12 @@
+## Nombre del proyecto: decide-part-sierrezuela-2
+* Grupo de clase: 2
+* Curso: 4º Ingeniería de Software
+* Curso escolar: 2021/2022
+* Asignatura: Evolución y gestión de la configuración
+
+
+
+
 Miembro del equipo  | Horas | Commits | LoC | Test | Issues | Incremento |
 ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |  ------------- | 
 [González García, Fernando](https://github.com/fergongar1) | 75 | 08 | 346 | 14 | 06 | Panel de control general con información en tiempo real por sexo y por IP/región, Registro de usuarios. Formulario de registro que crea nuevos usuarios, Autenticación por email, Autenticación mediante redes sociales, Validación email único en registro
