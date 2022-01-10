@@ -87,11 +87,25 @@
    * Acuerdo 2022-03-01: Se ha finalizado la integración de cabina con votaciones, post-procesado y visualizaciones.  
 
 
+## ACTA 2022-04
+* **Fecha: 08/01/2022 - Duración: 2 horas**
+* **Asistentes:** 
+   * EGC-PART-SIERREZUELA-1: Servando Figueroa Gómez y Francisco Javier Rodríguez Elena.
+   * EGC-PART-SIERREZUELA-2: Adriana León Gómez e Iván Romero Costa.
+   * EGC-PART-SIERREZUELA-3: Lucía Torres Gómez.
+* **Acuerdos tomados:**
+   * Acuerdo 2022-04-01: Se ha colaborado para intentar arreglar un problema de pérdida de token tras la integración.  
 
 
-
-
-
+## ACTA 2022-05
+* **Fecha: 09/01/2022 - Duración: 4 horas**
+* **Asistentes:** 
+   * EGC-PART-SIERREZUELA-1: Servando Figueroa Gómez y Javier Ramos Arrondo.
+   * EGC-PART-SIERREZUELA-2: Adriana León Gómez, Iván Romero Costa, Alejandro Sanabria Cabeza, Jorge Ruiz-Henestrosa Ruiz y Fernando González García
+   * EGC-PART-SIERREZUELA-3: Lucía Torres Gómez, María García Cáceres, Raúl Parrado Gordón
+* **Acuerdos tomados:**
+   * Acuerdo 2022-05-01: Se ha implementado GitHub Actions y se ha empaquetado el producto en Vagrant.
+   * Acuerdo 2022-05-02: Se han configurado las apis de inicio de sesión con redes sociales para la nueva URL del despliegue en Heroku.
 
 
 
