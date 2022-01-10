@@ -7,7 +7,7 @@
 | Miembros | Implicacion |
 | ------------- | ------------- |
 | [Danko, Siamion](https://github.com/siadan)  | Contenido de la celda  |
-| [Figueroa Gómez, Servando](https://github.com/Servandofg12)  | Contenido de la celda  |
+| [Figueroa Gómez, Servando](https://github.com/Servandofg12)  | 10  |
 | [Ramos Arrondo, Javier](https://github.com/javramarr1)  | Contenido de la celda  |
 | [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14)  | 10  |
 
