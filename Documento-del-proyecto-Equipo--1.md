@@ -20,13 +20,36 @@
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
 | [Danko, Siamion](https://github.com/siadan) | 30 | 10  | 400  | 13 | 5 | Implementación de validaciones simples para el formulario de sugerencia, test de carga con Locust para la creación de sugerencias e implementación del recuento D'Hondt y Sainte Lagüe. |
 | [Figueroa Gómez, Servando](https://github.com/Servandofg12)  | 60  | 32  | 1920  | 11  | 14  | Desarrollo de login para cabina y formulario del modulo cabina, así como opacar que no pueda votar en los que no tiene permiso de censo. Implicación alta en la integración con los distintos tipos de recuento y votación. Despliegue con máquina virtual y Heroku con integración continua mediante GitHub Actions.  |
-| [Ramos Arrondo, Javier](https://github.com/javramarr1) | HH  | XX  | YY  | ZZ  | II  | Descripción breve  |
+| [Ramos Arrondo, Javier](https://github.com/javramarr1) | 55  | 8  | 384  | 10  | 9 | Desarrollo del formulario del módulo cabina, recuento de votos de la propuesta a votar que se muestra en la misma, recuento Borda en postproc. Implicación alta en la integración con los distintos tipos de recuento.  |
 | [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14) | 60  | 19  | 584 | 6  | 15 | Desarrollo de login para cabina y formulario del modulo cabina, así como mejorar su interfaz gráfica y opacar que no pueda votar en los que no tiene permiso de censo. Implicación alta en la integración con los distintos tipos de recuento y votación.  Despliegue con máquina virtual y Heroku con integración continua mediante GitHub Actions. |
+
+Cabe destacar, que el compañero [Luis Pardo López](https://github.com/luiparlop1) participó activamente como miembro de nuestro grupo hasta diciembre, cuando abandonó el proyecto por haber aprobado la asignatura.
 
 ## Integración con otros equipos
 * [Decide-part-sierrezuela-3](https://github.com/egc-sierrezuela-3/decide): Como el módulo de Voting y de Postproc están estrechamente relacionados entre sí, nos hemos integrado con el equipo 3 para poder aplicar los distintos tipos de recuento sobre las nuevas votaciones que se crean.
 
 ## Resumen ejecutivo
+
+Nuestro grupo ha desarrollado dentro del sistema Decide los módulos de Booth(Cabina) y PostProc. Se mantuvo, una vez se organizó el grupo part, una conversación en la que elegir qué grupo iba a hacer modificaciones sobre que módulo. Se entregó el acta fundacional, en la que se declaraban una serie de normas básicas para nuestro correcto funcionamiento como grupo. Posteriormente se dejó una semana de margen para pensar o investigar acerca de posibles incrementos. En una reunión se decidieron aplicar los incrementos funcionales que se detallarán posteriormente. Estos se comentaron con los otros grupos part para tener conciencia de cara a futuras integraciones comunes.
+
+La primera tarea referente al proyecto ha sido la de redactar los documentos de [gestión de código fuente](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-C%C3%B3digo-Fuente), [gestión de incidencias](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-Incidencias) y [gestión de commits](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-Commits), por lo que el trabajo ha seguido el mismo patrón desde el primer momento.
+
+Como comentábamos anteriormente, se van a mencionar las funcionalidades implementadas como parte del proyecto, aunque más tarde se detallarán en la descripción del sistema. Comencemos con el módulo de cabina:
+* Mejora de la interfaz de usuario: Creación de una pantalla por la que navegar para realizar votaciones, sustituyendo a la antigua cabina única.
+* **Formulario de sugerencia para nuevos temas sobre los que votar:** Funcionalidad añadida a la cabina, no sólo se vota sino que ahora se pueden dar ideas sobre posibles encuestas futuras.
+* **Recuento de votos sobre la propuesta a votar:** Rápido conteo que permite a los votantes saber cuántas personas han participado en la votación, sin desvelar los votos por opción 
+* **Opacidad de la cabina:** Garantizar que la pantalla donde se muestra la votación sea segura y a ella no puedan acceder personas que no estén censadas ni tengan permisos para ello.
+
+Por su parte, el módulo de postprocesado se también se debe integrar con el módulo de votaciones que ha mejorado el grupo [egc-sierrezuela-3](https://github.com/egc-sierrezuela-3/decide/wiki) y en el se han desarrollado numerosos tipos de recuento:
+* **Ley de paridad:** Igualar el valor del voto de hombres y mujeres de manera proporcional.
+* **Recuento Borda:** Asignar coeficientes en orden decreciente para votaciones que se realizan en orden de preferencia.
+* **Ley d'Hont:** Asignar escaños de manera proporcional entre todos los votos encontrados en el censo.
+* **Sainte-Laguë:** Similar a la ley d'Hont pero con penalizaciones mayores para un reparto más equitativo de escaños.
+
+Además de la realización de test para todos los incrementos, se han agregado también test de navegación a la cabina con `selenium` y test de carga para ver la capacidad de soporte del formulario de sugerencia con `locust`.
+
+Para el despliegue se han producido distintas condiciones. Nuestro repositorio, [egc-sierrezuela1](https://github.com/egc-sierrezuela1/decide) ha utilizado dos ramas: [deployDocker](https://github.com/egc-sierrezuela1/decide/tree/deployDocker) y [deployGitHubActions](https://github.com/egc-sierrezuela1/decide/tree/deployGitHubActions) que contienen los documentos de configuración necesarios para su despliegue en Docker y en Heroku combinado con la integración continua (gracias al archivo django.yml de la carpeta .github/Workflows), respectivamente. Por otro lado, el repositorio común ha optado por el uso de Vagrant en lugar de Docker (se encuentra en la rama [deployVagrant](https://github.com/egc-sierrezuela/decide/tree/deployVagrant)). El procedimiento para la integración continua y el despliegue en Heroku se ha vuelto a repetir, en la rama [deployGitHubActions](https://github.com/egc-sierrezuela/decide/tree/deployGitHubActions).
+
 
 ## Descripción del sistema
 El sistema Decide es una plataforma de voto educativa que se utiliza en esta asignatura y se caracteriza por la cantidad de módulos que intervienen en su funcionamiento. Estos permiten que exista la posibilidad de que diferentes grupos de trabajo puedan compenetrarse y trabajar a la par en partes totalmente separadas para obtener un proyecto software que proporcione como resultado una aplicación funcional y con capacidad de navegación a través de ella para dar uso a esas funcionalidades.
