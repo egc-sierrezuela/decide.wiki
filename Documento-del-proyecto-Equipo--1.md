@@ -6,9 +6,9 @@
 ## Miembros del grupo
 | Miembros | Implicacion |
 | ------------- | ------------- |
-| [Danko, Siamion](https://github.com/siadan)  | 8 |
+| [Danko, Siamion](https://github.com/siadan)  | 10 |
 | [Figueroa Gómez, Servando](https://github.com/Servandofg12)  | 10  |
-| [Ramos Arrondo, Javier](https://github.com/javramarr1)  | Contenido de la celda  |
+| [Ramos Arrondo, Javier](https://github.com/javramarr1)  | 10  |
 | [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14)  | 10  |
 
 ## Enlaces de interés:
@@ -412,6 +412,29 @@ Una vez instalado el Visual Studio, el resto de herramientas se mencionan en las
 Para completar la instalación del sistema Decide, hay que seguir algún paso más. Teniendo instalado **Python** en el equipo, se debe crear un espacio o **entorno virtual** sobre el que se pueda ejecutar la aplicación durante el desarrollo. Se crea mediante el comando `python3 -m venv <nombre>`, y se activa a través de `source <nombre>/bin/activate`. Si es la primera vez que se trabaja sobre el proyecto, además deberá instalar los requisitos y ajustar la base de datos a su sistema mediante postgres. 
 
 Además del conjunto de pruebas ya existente, se ha descargado la extensión webdriver de Chrome para la creación de test de navegación a través del framework de **Selenium**. Este permite simular los movimientos que ejecutaría un usuario real frente a nuestra aplicación.
+
+Como herramientas de despliegue se han utilizado distintas fórmulas para el repositorio pequeño part, y para el repositorio general. Como egc-sierrezuela-1 se ha optado por el despliegue de la aplicación en un contenedor de **Docker**, mientras que el repositorio conjunto ha optado por el despliegue con una máquina virtual con **Vagrant**. Para realizarlo de forma correcta accedemos a la rama `deployVagrant` del repositorio, y dentro de la carpeta Vagrant se encuentran todas las configuraciones previas para la creación de la máquina virtual. Desde esa ubicación ejecutamos el comando vagrant up(habría que borrar máquinas virtuales previas en las que se hayan montado decide con vagrant destroy). Se lanza decide en la máquina virtual y se accede al puerto 8080. Para navegar por la aplicación con el superuser habrá que crearlo, para ello se utiliza vagrant ssh.
+
+El despliegue en **Heroku** se aplica en la rama en la que también se hace la integración continua, `deployGitHubActions`. Para que todo esto se produzca se crea la carpeta oculta `.github/workflows`, que contiene dentro el fichero django.yml con las instrucciones de GitHub Actions para garantizar esa integración continua. El fichero tiene 3 jobs, dos de ellos de build que se ejecutan en paralelo y otro de deploy, con la información necesaria para lanzar la aplicación de Heroku.
+
+```
+deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    if: ${{github.ref == 'refs/heads/deployGitHubActions' }} 
+    steps:
+    - run: echo "🔎 The name of your branch is ${{ github.ref }}."
+    - uses: actions/checkout@v1
+    - uses: akhileshns/heroku-deploy@v3.12.12 # This is the action
+      with:
+          heroku_api_key: ${{secrets.HEROKU_API_KEY}}
+          heroku_app_name: "egc-sierrezuela"
+          heroku_email: "sierrezueladecide@gmail.com"
+    - run: heroku run -a egc-sierrezuela sh -c "python decide/manage.py shell -c \"from django.contrib.auth.models import User; User.objects.filter(username='admin') or User.objects.create_superuser('admin', 'admin@example.com', 'admin')\""
+
+Como se puede observar, utiliza la api key de Heroku y un comando para lanzar el despliegue
+```
+
 
 
 ## Ejercicio de propuesta de cambio
