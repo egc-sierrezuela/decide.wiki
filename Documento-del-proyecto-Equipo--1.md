@@ -414,6 +414,96 @@ Para completar la instalación del sistema Decide, hay que seguir algún paso m�
 Además del conjunto de pruebas ya existente, se ha descargado la extensión webdriver de Chrome para la creación de test de navegación a través del framework de **Selenium**. Este permite simular los movimientos que ejecutaría un usuario real frente a nuestra aplicación.
 
 ## Ejercicio de propuesta de cambio
+## Ejercicio de propuesta de cambio
+Se propone como cambio en el proyecto realizar una pequeña modificación al recuento de votos según el método de representación proporcional, de forma que al emplear la ley D'Hondt, se aplique una penalización mayor a las opciones por punto conseguido. Para ello, se seguirán los pasos y reglas establecidos en los documentos [Gestión de Incidencias](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-Incidencias), [Gestión de Código Fuente](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-C%C3%B3digo-Fuente) y [Gestión de Commits](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-Commits). 
+
+### Creación de Incidencia
+En primer lugar, se debe crear la incidencia en el tablero de Kanban de GitHub. Para ello, accederemos al [repositorio de nuestro grupo](https://github.com/egc-sierrezuela1/decide), entraremos en Projects y en postproc, puesto que se trata de un cambio en este módulo. Como esta incidencia ha surgido fuera de una reunión, se creará por el desarrollador en la columna `Propuestas de cambio` y se notificará al equipo, para que este le de el visto bueno y lo mueva a la columna `To Do`.
+El Project Manager se encargará de crear la `Issue`, con un título como: "Modificación Ley D'Hondt" y  una descripción como, por ejemplo: "Se modificará el algoritmo de recuento de representación proporcional para que la ley D'Hodnt tenga mayor penalización por punto obtenido". Acto seguido se añadirán las etiquetas `functionality`, `location: backend`, `priority: low` y `type: internal`, debido a que se trata de la implementación de una funcionalidad del backend de prioridad baja y que solo se refiere a nuestro subgrupo. Al crear la `Issue`, GitHub generará un ID automáticamente. Para este ejemplo, supongamos que es #20.
+
+### Creación de rama
+En este paso, lo primero será clonar el repositorio, si es que no lo tenemos ya en local, mediante el comando:
+`git clone https://github.com/egc-sierrezuela1/decide.git`
+
+Acto seguido, entraremos en la carpeta donde hemos clonado el proyecto y cambiaremos a la rama develop con el comando:
+`git checkout develop`
+
+Ahora procederemos a la creación de la rama en la que vamos a trabajar, siguiendo las reglas especificadas en el documento de [Gestión de Código Fuente](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-C%C3%B3digo-Fuente). Como se trata de una feature de postproc con ID 20, la rama recibirá el nombre de "feature/postroc-20". Usamos el siguiente comando:
+`git branch feature/postproc-20`
+
+Por último, cambiaremos a la nueva rama mediante el comando:
+`git checkout feature/postproc-20`
+
+### Implementación
+Antes de empezar a modificar el código, deberemos iniciar sesión en Clockify, comenzar a cronometrar el tiempo y mover nuestra `Issue` a `In Progress`.
+Para implementar este cambio, deberemos acceder al módulo postproc en nuestro proyecto decide y abrir el archivo `views.py`. Aquí buscaremos la función "proportional_representation", que será que debamos modificar. La penalización por punto adquirido se hace mediante un multiplicador definido por la variable multiplier. En el caso actual de D'Hondt es igual a 1. Nosotros lo modificaremos para que sea 3 y por lo tanto el código quedaría así:
+
+```
+def proportional_representation(self, options, type):
+        out = []
+        votes = []
+        points_for_opt = []
+        #Sainte Lague reparte los escaños de forma más equitativa, penalizando en mayor medida mientras más escaños tenga una opción
+        multiplier = 2 if type == 'SAINTE_LAGUE' else 3
+        points = options[0]['points']
+        zero_votes = True
+
+        for i in range(0, len(options)):
+            votes.append(options[i]['votes'])
+            points_for_opt.append(0)
+            if zero_votes is True and options[i]['votes'] != 0:
+                zero_votes = False
+
+        if zero_votes is False:
+            for i in range(0, points):
+                max_index = votes.index(max(votes))
+                points_for_opt[max_index] += 1
+                votes[max_index] = options[max_index]['votes'] / (multiplier * points_for_opt[max_index] + 1)
+
+        for i in range(0, len(options)):
+            out.append({
+                **options[i],
+                'postproc': points_for_opt[i],
+            })
+
+        out.sort(key=lambda x: (-x['postproc'], -x['votes']))
+        return out
+```
+
+### Despliegue en local
+Ahora tendremos que comprobar que el cambio funciona, desplengando el proyecto en local. Primero tendremos que activar nuestro entorno virtual con:
+`source "nombre_del_entorno"/bin/activate`
+
+Acto seguido, entraremos en la carpeta de decide y lo iniciaremos con el comando:
+`python manage.py runserver`
+
+Finalmente, podemos crear una votación, votar, hacer el recuento y comprobar que el resultado obtenido coincide con el esperado. Hecho esto debemos parar nuestro cronómetro de Clockify y proceder con los siguientes pasos.
+
+### Commit y push del cambio
+Lo primero será añadir el archivo modificado al staging con el comando:
+`git add .`
+
+Ahora realizaremos el commit siguiendo el módelo de mensaje especificado en el documento de [Gestión de Commits](https://github.com/egc-sierrezuela/decide/wiki/Gesti%C3%B3n-de-Commits):
+```
+git commit -m "Titulo: Modificación Ley D'Hondt
+
+Mensaje: Se ha modificado el método de representación proporcional para que D'Hondt tenga un multiplicador de 3 para la penalización por puntos
+
+Que queda por hacer: Nada
+
+ID: XX-01"
+```
+El XX del ID son las iniciales del nombre y el primer apellido del desarrollador que ha realizado el cambio, si ha sido, por ejemplo, Siamion Danko, deberá poner SD-01.
+
+### Pull request y revisión
+Lo siguiente será realizar la pull request a develop para subir los cambios realizados. Para ello, entraremos en GitHub y solicitaremos una pull request que vaya de nuestra rama a la de develop. Llegados a este punto, moveremos la `Issue` a la columna `In Review` y avisaremos a nuestros compañeros de grupo para que revisen el código implementado.
+
+Ahora uno de los compañeros deberá asignarse como revisor de la pull request, comprobar el código y ejecutarlo en local para ver que funciona. Hecho esto, si todo está correcto, aceptará la pull request, moverá la `Issue` a la columna `Done` y la cerrará.
+
+### Integración en master
+El último paso, será implementar el cambio en la rama máster, para ello se realizará una reunión con todos los miembros del grupo y se realizará una pull request de develop a master. Durante esta reunión, se corregirán entre todos los asistentes los diversos conflictos que puedan surgir.
+
+Una vez terminada la reunión, se dará por finalizado el proceso de implementación del cambio.
 
 ## Conclusiones y trabajo futuro
 
