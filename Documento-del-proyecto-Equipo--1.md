@@ -6,7 +6,7 @@
 ## Miembros del grupo
 | Miembros | Implicacion |
 | ------------- | ------------- |
-| [Danko, Siamion](https://github.com/siadan)  | Contenido de la celda  |
+| [Danko, Siamion](https://github.com/siadan)  | 8 |
 | [Figueroa Gómez, Servando](https://github.com/Servandofg12)  | 10  |
 | [Ramos Arrondo, Javier](https://github.com/javramarr1)  | Contenido de la celda  |
 | [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14)  | 10  |
@@ -18,7 +18,7 @@
 ## Indicadores del proyecto
 | Miembro del equipo | Horas | Commits | LoC | Test | Issues | Incremento |
 | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
-| [Danko, Siamion](https://github.com/siadan) | HH  | XX  | YY  | ZZ  | II  | Descripción breve  |
+| [Danko, Siamion](https://github.com/siadan) | 30 | 10  | 400  | 13 | 5 | Implementación de validaciones simples para el formulario de sugerencia, test de carga con Locust para la creación de sugerencias e implementación del recuento D'Hondt y Sainte Lagüe con sus respectivos tests. También se ha implicado en la elaboración de los documentos de la wiki  |
 | [Figueroa Gómez, Servando](https://github.com/Servandofg12)  | HH  | XX  | YY  | ZZ  | II  | Descripción breve  |
 | [Ramos Arrondo, Javier](https://github.com/javramarr1) | HH  | XX  | YY  | ZZ  | II  | Descripción breve  |
 | [Rodríguez Elena, Francisco Javier](https://github.com/FranciscoJRE14) | 60  | 17  | 584 | 6  | 12 | Desarrollo de login y formulario del modulo cabina, así como mejorar su interfaz gráfica. Implicación alta en la integración con los distintos tipos de recuento y votación. |
