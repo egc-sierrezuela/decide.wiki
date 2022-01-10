@@ -1,23 +1,16 @@
-A la hora de hacer los commits durante el desarrollo del trabajo, el equipo seguirá una plantilla. Esta plantilla es la siguiente: <br><br>
-
+A la hora de hacer los commits durante el desarrollo del trabajo, el equipo seguirá una plantilla. Esta plantilla es la siguiente: 
 ```
 Titulo: 
 ###########################################################
-<br><br>
 Mensaje:
 ```
-
-
-<br><br>
 Nota* El equipo de desarrollo egc-sierrezuela1 ha añadido también a sus commit las siguientes líneas explicativas:
-<br><br>
-
 ```
 Que queda por hacer:
 ID:
 ###########################################################
 ```
-<br><br>
+
 Como se puede observar, la plantilla cuenta con cuatro campos a rellenar. <br><br>
 - Título: Se usará el mismo título para el commit que el título de la incidencia a la que hace referencia. Por tanto, comparte la restricción de 70 caracteres de longitud como máximo. Todos los caracteres se escribirán en mayúscula.<br><br>
 - Mensaje: La descripción. Una breve, pero más completa explicación de qué se ha hecho en ese commit.<br><br>
